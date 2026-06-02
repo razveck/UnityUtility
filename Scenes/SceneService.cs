@@ -1,4 +1,4 @@
-﻿//Author: João Azuaga
+//Author: João Azuaga
 
 using System;
 using System.Collections;
@@ -24,8 +24,10 @@ namespace razveck.UnityUtility {
 		}
 
 		public async Task LoadSceneAsync(string path, bool showLoadingScreen = false, bool makeActive = true) {
-			if(string.IsNullOrEmpty(path))
+			if(string.IsNullOrEmpty(path)){
+				Debug.LogWarning($"Path was null or empty");
 				return;
+			}
 
 			if(LoadedScenes.Contains(path)) {
 				Debug.LogWarning($"The scene {path} is already loaded");
@@ -60,8 +62,10 @@ namespace razveck.UnityUtility {
 		}
 
 		public async Task UnloadSceneAsync(string path) {
-			if(path == null)
+			if(string.IsNullOrEmpty(path)){
+				Debug.LogWarning($"Path was null or empty");
 				return;
+			}
 
 			if(!LoadedScenes.Contains(path)) {
 				Debug.LogWarning($"The scene {path} is not loaded");
@@ -86,6 +90,11 @@ namespace razveck.UnityUtility {
 		}
 
 		public async Task ReloadSceneAsync(string path, bool showLoadingScreen = false) {
+			if(string.IsNullOrEmpty(path)){
+				Debug.LogWarning($"Path was null or empty");
+				return;
+			}
+
 			if(showLoadingScreen)
 				SetLoadingScreen(true);
 
