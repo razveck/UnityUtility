@@ -1,4 +1,4 @@
-﻿//Author: João Azuaga
+//Author: João Azuaga
 
 using System;
 using System.Collections.Generic;
@@ -21,6 +21,9 @@ namespace razveck.UnityUtility {
 		private List<SceneReference> _sceneDependencies;
 		[SerializeField]
 		private SceneReference _activeScene;
+		[SerializeField]
+		private bool _thisSceneActive = false;
+
 
 		#region Events
 		#endregion
@@ -40,7 +43,9 @@ namespace razveck.UnityUtility {
 			//wait one frame before setting active scene
 			await Observable.ReturnUnit().DelayFrame(1);
 
-			if(((string)_activeScene).IsValid())
+			if(_thisSceneActive)
+				SceneManager.SetActiveScene(gameObject.scene);
+			else if(((string)_activeScene).IsValid())
 				SceneManager.SetActiveScene(SceneManager.GetSceneByPath(_activeScene));
 		}
 
