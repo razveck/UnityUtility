@@ -1,4 +1,4 @@
-﻿//Author: João Azuaga
+//Author: João Azuaga
 
 using UnityEngine;
 
@@ -9,11 +9,15 @@ namespace razveck.UnityUtility {
 		private SceneReference[] _scenesToLoad;
 
 		public async void StartGame() {
-			for(int i = 0; i < _scenesToLoad.Length; i++) {
-				await SceneService.Instance.LoadSceneAsync(_scenesToLoad[i], true);
-			}
+			SceneService.Instance.SetLoadingScreen(true);
 
 			await SceneService.Instance.UnloadSceneAsync(gameObject.scene.path);
+
+			for(int i = 0; i < _scenesToLoad.Length; i++) {
+				await SceneService.Instance.LoadSceneAsync(_scenesToLoad[i]);
+			}
+
+			SceneService.Instance.SetLoadingScreen(false);
 		}
 
 	}

@@ -24,7 +24,7 @@ namespace razveck.UnityUtility {
 		}
 
 		public async Task LoadSceneAsync(string path, bool showLoadingScreen = false, bool makeActive = true) {
-			if(string.IsNullOrEmpty(path)){
+			if(string.IsNullOrEmpty(path)) {
 				Debug.LogWarning($"Path was null or empty");
 				return;
 			}
@@ -61,8 +61,8 @@ namespace razveck.UnityUtility {
 				SetLoadingScreen(false);
 		}
 
-		public async Task UnloadSceneAsync(string path) {
-			if(string.IsNullOrEmpty(path)){
+		public async Task UnloadSceneAsync(string path, bool loadingScreen = false) {
+			if(string.IsNullOrEmpty(path)) {
 				Debug.LogWarning($"Path was null or empty");
 				return;
 			}
@@ -76,6 +76,8 @@ namespace razveck.UnityUtility {
 				Debug.LogWarning($"The scene{path} is already being loaded");
 				return;
 			}
+			if(loadingScreen)
+				SetLoadingScreen(true);
 
 			LoadingScenes.Add(path);
 
@@ -87,10 +89,13 @@ namespace razveck.UnityUtility {
 
 			LoadingScenes.Remove(path);
 			LoadedScenes.Remove(path);
+
+			if(loadingScreen)
+				SetLoadingScreen(false);
 		}
 
 		public async Task ReloadSceneAsync(string path, bool showLoadingScreen = false) {
-			if(string.IsNullOrEmpty(path)){
+			if(string.IsNullOrEmpty(path)) {
 				Debug.LogWarning($"Path was null or empty");
 				return;
 			}
@@ -105,7 +110,7 @@ namespace razveck.UnityUtility {
 				SetLoadingScreen(false);
 		}
 
-		public void SetLoadingScreen(bool active){
+		public void SetLoadingScreen(bool active) {
 			_loadingScreenActivated.OnNext(active);
 		}
 
