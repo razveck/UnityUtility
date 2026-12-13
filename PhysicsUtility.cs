@@ -13,7 +13,7 @@ namespace razveck.UnityUtility {
 			return hitCount;
 		}
 
-		private static void SortRaycasts(RaycastHit[] hits, int hitCount) {
+		public static void SortRaycasts(RaycastHit[] hits, int hitCount) {
 			Array.Sort(hits, 0, hitCount, RaycastHitDistanceComparer.Instance);
 		}
 
